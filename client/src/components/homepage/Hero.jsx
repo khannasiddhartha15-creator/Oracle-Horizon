@@ -24,34 +24,41 @@ const Hero = () => {
   };
 
   return (
-    <section aria-labelledby="hero-heading" className="relative z-10 pt-20 pb-10 md:pt-28 md:pb-16">
-      {/* MOBILE ONLY: cropped photo (the text is real text below, so it stays readable on phones) */}
-      <div
-        aria-hidden="true"
-        className="relative aspect-[8/7] overflow-hidden md:hidden [mask-image:linear-gradient(to_bottom,transparent,#000_18%,#000_70%,transparent)]"
-      >
+    <section aria-labelledby="hero-heading" className="relative z-10 pb-10 md:pt-28 md:pb-16">
+      {/* Headline for Google and screen readers (always hidden visually) */}
+      <h1 id="hero-heading" className="sr-only">
+        Ancient Wisdom. Practical Learning. A Better Understanding of Life.
+      </h1>
+
+      {/* MOBILE ONLY: the text sits ON TOP of the photo */}
+      <div className="relative isolate flex min-h-152 flex-col justify-end overflow-hidden md:hidden">
         <img
           src={slides[0].image}
           alt=""
-          width={slides[0].width}
-          height={slides[0].height}
-          className="absolute right-0 bottom-0 h-[170%] w-auto max-w-none"
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 size-full object-cover object-right"
         />
-      </div>
+        {/* dark fade at the bottom so the text is easy to read */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-t from-[#0f0814] from-35% via-[#0f0814]/75 via-60% to-[#0f0814]/5"
+        />
+        {/* dark fade at the top so the menu bar is easy to read */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 -z-10 h-28 bg-linear-to-b from-[#0f0814]/90 to-transparent"
+        />
 
-      {/* Headline: visible text on mobile, hidden (but kept for Google) on desktop */}
-      <div className="-mt-6 px-6 md:mt-0 md:p-0">
-        <h1
-          id="hero-heading"
-          className="text-[clamp(1.9rem,8.5vw,2.6rem)] leading-[1.12] font-extrabold text-white md:sr-only"
-        >
-          <span className="block">Ancient Wisdom.</span>
-          <span className="block">Practical Learning.</span>
-          <span className="block text-[#f2b84b]">A Better Understanding of Life.</span>
-        </h1>
+        <div className="px-6 pb-8">
+          <p
+            aria-hidden="true"
+            className="text-[clamp(1.9rem,8.5vw,2.6rem)] leading-[1.12] font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
+          >
+            <span className="block">Ancient Wisdom.</span>
+            <span className="block">Practical Learning.</span>
+            <span className="block text-[#f2b84b]">A Better Understanding of Life.</span>
+          </p>
 
-        {/* MOBILE ONLY: divider, paragraph and button */}
-        <div className="md:hidden">
           <div
             aria-hidden="true"
             className="my-5 flex items-center gap-3 text-gold-main before:h-px before:flex-1 before:bg-gold-main/70 after:h-px after:flex-1 after:bg-gold-main/70"
