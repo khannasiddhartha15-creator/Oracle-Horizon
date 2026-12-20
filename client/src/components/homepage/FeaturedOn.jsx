@@ -1,13 +1,13 @@
 import instagram from '../../assets/featured/instagram.svg';
-import moonbeam from '../../assets/featured/moonbeam.svg';
+import msme from '../../assets/featured/MSME.png';
 import toi from '../../assets/featured/toi-logo.png';
-import starwave from '../../assets/featured/starwave.svg';
+import starwave from '../../assets/featured/ISO.png';
 
 const outlets = [
   { image: instagram, label: 'Instagram' },
-  { image: moonbeam, label: 'Moonbeam 24 (demo logo)' },
+  { image: msme, label: 'MSME' },
   { image: toi, label: 'Times of India' },
-  { image: starwave, label: 'Starwave TV (demo logo)' },
+  { image: starwave, label: 'ISO' },
 ];
 
 const LogoList = ({ duplicate }) => (
