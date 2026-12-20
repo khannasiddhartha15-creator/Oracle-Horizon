@@ -4,6 +4,8 @@ import { GraduationCap, Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "../assets/Logo.png";
 
+const STUDENT_PORTAL_URL = "https://oraclehorizon.graphy.com/s/community";
+
 const NavBar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -105,9 +107,11 @@ const NavBar = () => {
           ))}
         </div>
 
-        {/* STUDENT PORTAL */}
+        {/* DESKTOP STUDENT PORTAL */}
         <a
-          href="/student"
+          href={STUDENT_PORTAL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group hidden items-center gap-2.5 rounded-full border border-[#d4af37]/60 bg-gradient-to-r from-[#d4af37]/15 to-[#fcf6ba]/[0.05] px-5 py-3 font-['Manrope'] text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#fcf6ba] shadow-[0_0_15px_rgba(212,175,55,0.08)] transition-all duration-300 hover:border-[#fcf6ba] hover:bg-[#d4af37]/25 hover:shadow-[0_0_25px_rgba(212,175,55,0.35)] lg:flex"
         >
           <GraduationCap
@@ -188,12 +192,14 @@ const NavBar = () => {
               ))}
             </div>
 
-            {/* Mobile portal button */}
+            {/* MOBILE STUDENT PORTAL */}
             <motion.a
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45 }}
-              href="/student"
+              href={STUDENT_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={closeMobileMenu}
               className="mt-12 flex items-center gap-3 rounded-full border border-[#fcf6ba] bg-gradient-to-r from-[#d4af37] to-[#aa771c] px-8 py-4 font-['Manrope'] text-xs font-extrabold uppercase tracking-[0.14em] text-black shadow-[0_0_25px_rgba(212,175,55,0.35)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(212,175,55,0.65)]"
             >
