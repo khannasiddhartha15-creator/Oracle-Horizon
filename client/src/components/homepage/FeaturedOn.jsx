@@ -1,7 +1,7 @@
 import instagram from '../../assets/featured/instagram.svg';
 import msme from '../../assets/featured/MSME.png';
 import toi from '../../assets/featured/toi-logo.avif';
-import starwave from '../../assets/featured/ISO.png';
+import iso from '../../assets/featured/ISO.png';
 import google from '../../assets/featured/Google.png';
 import skill from '../../assets/featured/Skill-india.png';
 
@@ -9,9 +9,9 @@ const outlets = [
   { image: instagram, label: 'Instagram' },
   { image: msme, label: 'MSME' },
   { image: toi, label: 'Times of India' },
-  { image: starwave, label: 'ISO' },
+  { image: iso, label: 'ISO' },
   { image: google, label: 'Google' },
-  { image: Skill, label: 'Skill India' },
+  { image: skill, label: 'Skill India' },
 ];
 
 const LogoList = ({ duplicate }) => (
