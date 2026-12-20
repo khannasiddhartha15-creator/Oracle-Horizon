@@ -6,7 +6,7 @@ import starwave from '../../assets/featured/starwave.svg';
 const outlets = [
   { image: instagram, label: 'Instagram' },
   { image: moonbeam, label: 'Moonbeam 24 (demo logo)' },
-  { image: celestialLens, label: 'Celestial Lens (demo logo)' },
+  { image: 95254840, label: '95254840' },
   { image: starwave, label: 'Starwave TV (demo logo)' },
 ];
 
