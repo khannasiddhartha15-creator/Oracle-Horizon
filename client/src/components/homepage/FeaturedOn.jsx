@@ -1,12 +1,12 @@
 import instagram from '../../assets/featured/instagram.svg';
 import moonbeam from '../../assets/featured/moonbeam.svg';
-import celestialLens from '../../assets/featured/ 95254840.png';
+import celestialLens from '../../assets/featured/ toi-logo.png';
 import starwave from '../../assets/featured/starwave.svg';
 
 const outlets = [
   { image: instagram, label: 'Instagram' },
   { image: moonbeam, label: 'Moonbeam 24 (demo logo)' },
-  { image: 95254840, label: '95254840' },
+  { image: toi-logo, label: 'toi-logo' },
   { image: starwave, label: 'Starwave TV (demo logo)' },
 ];
 
