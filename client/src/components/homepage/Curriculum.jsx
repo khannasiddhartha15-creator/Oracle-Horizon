@@ -1,5 +1,4 @@
 
-import React from 'react';
 import { motion } from 'framer-motion';
 
 import {
@@ -11,6 +10,11 @@ import {
   Heart,
   ArrowRight,
 } from 'lucide-react';
+
+
+// ==========================================
+// WHY ORACLE HORIZON CONTENT
+// ==========================================
 
 const reasons = [
   {
@@ -57,42 +61,63 @@ const reasons = [
   },
 ];
 
+
+// ==========================================
+// CURRICULUM / WHY ORACLE HORIZON SECTION
+// ==========================================
+
 export const Curriculum = () => {
   return (
     <section
       id="curriculum"
-      className="relative overflow-hidden px-6 pt-10 pb-20 md:pt-14 md:pb-24"
+      className="relative overflow-hidden px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20 md:pb-24"
     >
+
       {/* SECTION DIVIDER */}
-      <div className="mx-auto mb-16 h-px max-w-4xl bg-gradient-to-r from-transparent via-gold-main/20 to-transparent" />
+
+      <div className="mx-auto mb-12 h-px max-w-4xl bg-gradient-to-r from-transparent via-gold-main/20 to-transparent sm:mb-16" />
+
 
       <div className="relative z-10 mx-auto max-w-6xl">
 
+        {/* ================================== */}
         {/* SECTION HEADER */}
+        {/* ================================== */}
+
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
-          className="mb-14 text-center"
+          className="mb-10 text-center sm:mb-14"
         >
-          <span className="font-['Cinzel'] text-[10px] font-bold uppercase tracking-[0.4em] text-gold-main">
+
+          <span className="font-['Cinzel'] text-[9px] font-bold uppercase tracking-[0.35em] text-gold-main sm:text-[10px] sm:tracking-[0.4em]">
             THE ORACLE HORIZON DIFFERENCE
           </span>
 
-          <h2 className="mt-4 mb-6 font-['Cinzel'] text-3xl font-black uppercase text-white shimmer-gold md:text-5xl">
-            Why <span className="text-gold-bright">Oracle Horizon?</span>
+          <h2 className="mt-4 font-['Cinzel'] text-2xl font-black uppercase leading-tight text-white sm:text-3xl md:text-5xl">
+            Why{' '}
+            <span className="text-gold-bright">
+              Oracle Horizon?
+            </span>
           </h2>
 
-          <p className="mx-auto max-w-2xl font-['Cormorant_Garamond'] text-lg italic leading-relaxed text-white/50 md:text-xl">
+          <p className="mx-auto mt-4 max-w-2xl font-['Cormorant_Garamond'] text-base italic leading-relaxed text-white/55 sm:text-lg md:text-xl">
             A space where ancient wisdom meets meaningful learning.
             Discover knowledge, develop your intuition and explore
             your potential with Oracle Horizon.
           </p>
+
         </motion.div>
 
+
+        {/* ================================== */}
         {/* WHY ORACLE HORIZON CARDS */}
-        <div className="grid gap-6 md:grid-cols-2 md:gap-x-10 md:gap-y-8">
+        {/* ================================== */}
+
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 md:gap-x-8 md:gap-y-7">
+
           {reasons.map((item, index) => {
             const Icon = item.icon;
 
@@ -101,7 +126,7 @@ export const Curriculum = () => {
                 key={item.title}
                 initial={{
                   opacity: 0,
-                  x: item.side === 'left' ? -50 : 50,
+                  x: item.side === 'left' ? -35 : 35,
                 }}
                 whileInView={{
                   opacity: 1,
@@ -109,138 +134,214 @@ export const Curriculum = () => {
                 }}
                 viewport={{
                   once: true,
-                  margin: '-50px',
+                  amount: 0.15,
                 }}
                 transition={{
-                  duration: 0.7,
+                  duration: 0.65,
                   ease: [0.16, 1, 0.3, 1],
-                  delay: (index % 2) * 0.12,
+                  delay: (index % 2) * 0.1,
                 }}
                 className="group relative h-full"
               >
-                {/* GLASS CARD */}
-                <div className="relative flex h-full gap-5 overflow-hidden rounded-[28px] border border-white/5 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-gold-main/30 hover:bg-white/[0.07] hover:shadow-[0_0_30px_rgba(212,175,55,0.10)] sm:gap-6 sm:p-8">
 
-                  {/* BACKGROUND DECORATION */}
-                  <div className="pointer-events-none absolute -right-5 -bottom-8 font-['Cinzel'] text-[100px] font-black text-gold-main opacity-[0.025] transition-opacity duration-500 group-hover:opacity-[0.07]">
+                {/* GLASS CARD */}
+
+                <div className="relative flex h-full min-h-[180px] gap-4 overflow-hidden rounded-[22px] border border-white/[0.07] bg-white/[0.025] p-5 shadow-[0_10px_35px_rgba(0,0,0,0.15)] backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-gold-main/35 hover:bg-white/[0.055] hover:shadow-[0_12px_40px_rgba(212,175,55,0.08)] sm:min-h-[195px] sm:gap-6 sm:rounded-[26px] sm:p-7"
+                >
+
+                  {/* BACKGROUND NUMBER */}
+
+                  <div className="pointer-events-none absolute -right-2 -bottom-8 font-['Cinzel'] text-[90px] font-black text-gold-main/[0.025] transition-all duration-500 group-hover:text-gold-main/[0.07] sm:text-[110px]">
                     0{index + 1}
                   </div>
 
-                  {/* ICON */}
-                  <div className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl border border-gold-main/20 bg-gold-main/5 text-gold-main shadow-lg transition-all duration-500 group-hover:bg-gold-main group-hover:text-black sm:size-16">
-                    <Icon size={26} strokeWidth={1.5} />
+
+                  {/* ICON CONTAINER */}
+
+                  <div className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-xl border border-gold-main/20 bg-gold-main/[0.06] text-gold-main shadow-lg transition-all duration-500 group-hover:border-gold-main/50 group-hover:bg-gold-main group-hover:text-black sm:size-16 sm:rounded-2xl">
+
+                    <Icon
+                      size={23}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                      className="sm:size-[27px]"
+                    />
+
                   </div>
 
-                  {/* CONTENT */}
+
+                  {/* CARD CONTENT */}
+
                   <div className="relative z-10 flex-1">
-                    <span className="mb-3 block font-['Cinzel'] text-[9px] font-bold tracking-[0.2em] text-gold-main/60">
+
+                    <span className="mb-2 block font-['Cinzel'] text-[8px] font-bold tracking-[0.16em] text-gold-main/65 sm:text-[9px] sm:tracking-[0.2em]">
                       {item.label}
                     </span>
 
-                    <h3 className="mb-3 font-['Cinzel'] text-base font-bold leading-snug tracking-wide text-gold-bright transition-colors duration-300 group-hover:text-gold-main sm:text-lg">
+                    <h3 className="mb-2 font-['Cinzel'] text-sm font-bold leading-snug tracking-wide text-gold-bright transition-colors duration-300 group-hover:text-gold-main sm:text-base md:text-lg">
                       {item.title}
                     </h3>
 
-                    <p className="font-['Manrope'] text-xs font-light leading-7 text-white/45 sm:text-sm">
+                    <p className="font-['Manrope'] text-[11px] font-light leading-[1.8] text-white/50 sm:text-xs sm:leading-7 md:text-sm">
                       {item.desc}
                     </p>
+
                   </div>
+
+
+                  {/* BOTTOM CARD ACCENT */}
+
+                  <div className="absolute bottom-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-gold-main/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
                 </div>
 
-                {/* GOLD ACCENT */}
-                <div className="absolute bottom-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-gold-main/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </motion.div>
             );
           })}
+
         </div>
 
-        {/* PREMIUM BOTTOM CALL TO ACTION */}
+
+        {/* ================================== */}
+        {/* PREMIUM JOURNEY CTA */}
+        {/* ================================== */}
+
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8 }}
-          className="relative mt-20"
+          className="relative mt-14 sm:mt-16 md:mt-20"
         >
-          <div className="group relative isolate overflow-hidden rounded-[30px] border border-gold-main/25 bg-[#0d0c09] px-6 py-14 text-center shadow-[0_15px_60px_rgba(0,0,0,0.35)] sm:px-12 sm:py-20">
 
-            {/* AMBIENT GOLDEN GLOW */}
-            <div className="pointer-events-none absolute -top-40 left-1/2 z-0 size-[420px] -translate-x-1/2 rounded-full bg-gold-main/10 blur-[100px]" />
+          <div className="group relative isolate overflow-hidden rounded-[25px] border border-gold-main/25 bg-[#0d0c09] px-5 py-12 text-center shadow-[0_15px_60px_rgba(0,0,0,0.35)] sm:rounded-[28px] sm:px-12 sm:py-16 md:py-20">
 
-            <div className="pointer-events-none absolute -bottom-40 right-0 z-0 size-80 rounded-full bg-gold-main/5 blur-[90px]" />
 
+            {/* ================================== */}
+            {/* BACKGROUND GOLDEN GLOW */}
+            {/* ================================== */}
+
+            <div className="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[350px] -translate-x-1/2 rounded-full bg-gold-main/10 blur-[100px] sm:size-[420px] sm:blur-[110px]" />
+
+            <div className="pointer-events-none absolute -bottom-40 right-0 -z-10 size-72 rounded-full bg-gold-main/[0.07] blur-[100px]" />
+
+
+            {/* ================================== */}
             {/* DECORATIVE CIRCLES */}
-            <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 size-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-main/[0.07] sm:size-[420px]" />
+            {/* ================================== */}
 
-            <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 size-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-main/[0.05] sm:size-[330px]" />
+            <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-main/[0.07] sm:size-[400px]" />
+
+            <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[165px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-main/[0.06] sm:size-[300px]" />
+
 
             {/* CTA CONTENT */}
+
             <div className="relative z-10">
 
-              {/* TOP DECORATIVE ICON */}
-              <div className="mx-auto mb-7 flex size-16 items-center justify-center rounded-full border border-gold-main/30 bg-gold-main/[0.07] shadow-[0_0_35px_rgba(212,175,55,0.12)] transition-transform duration-700 group-hover:scale-110">
+
+              {/* DECORATIVE ICON */}
+
+              <div className="mx-auto mb-6 flex size-14 items-center justify-center rounded-full border border-gold-main/30 bg-gold-main/[0.07] shadow-[0_0_30px_rgba(212,175,55,0.12)] transition-transform duration-700 group-hover:scale-110 sm:mb-7 sm:size-16">
+
                 <Sparkles
-                  size={27}
-                  strokeWidth={1.2}
-                  className="text-gold-bright"
+                  size={24}
+                  strokeWidth={1.3}
+                  className="text-gold-bright sm:size-[27px]"
                 />
+
               </div>
 
-              {/* EYEBROW */}
-              <div className="mb-5 flex items-center justify-center gap-3">
-                <span className="h-px w-9 bg-gradient-to-r from-transparent to-gold-main/70" />
 
-                <span className="font-['Cinzel'] text-[10px] font-bold uppercase tracking-[0.35em] text-gold-main">
+              {/* EYEBROW */}
+
+              <div className="mb-5 flex items-center justify-center gap-3">
+
+                <span className="h-px w-8 bg-gradient-to-r from-transparent to-gold-main/70 sm:w-12" />
+
+                <span className="font-['Cinzel'] text-[9px] font-bold uppercase tracking-[0.3em] text-gold-main sm:text-[10px] sm:tracking-[0.4em]">
                   YOUR JOURNEY STARTS HERE
                 </span>
 
-                <span className="h-px w-9 bg-gradient-to-l from-transparent to-gold-main/70" />
+                <span className="h-px w-8 bg-gradient-to-l from-transparent to-gold-main/70 sm:w-12" />
+
               </div>
 
+
               {/* MAIN HEADING */}
-              <h3 className="mx-auto max-w-3xl font-['Cinzel'] text-2xl font-bold leading-tight tracking-wide text-white sm:text-3xl md:text-5xl">
+
+              <h3 className="mx-auto max-w-3xl font-['Cinzel'] text-2xl font-bold leading-[1.4] tracking-wide text-white sm:text-3xl md:text-5xl md:leading-[1.35]">
+
                 Your Journey to
 
-                <span className="mt-2 block text-gold-bright">
+                <span className="mt-1 block text-gold-bright">
                   Knowledge & Discovery
                 </span>
 
-                Begins Here.
+                <span className="mt-1 block">
+                  Starts Here.
+                </span>
+
               </h3>
 
+
               {/* DESCRIPTION */}
-              <p className="mx-auto mt-6 max-w-xl font-['Cormorant_Garamond'] text-lg italic leading-relaxed text-white/60 sm:text-xl">
+
+              <p className="mx-auto mt-5 max-w-xl font-['Cormorant_Garamond'] text-base leading-relaxed text-white/60 sm:mt-6 sm:text-lg md:text-xl">
                 Take the first step towards knowledge, clarity and personal growth.
                 Discover a learning experience that inspires you to explore your potential.
               </p>
 
-              {/* CTA BUTTON */}
-              <div className="mt-9">
+
+              {/* EXPLORE COURSES BUTTON */}
+
+              <div className="mt-8 sm:mt-10">
+
                 <a
                   href="https://oracle-horizon-dblzzwomu-siddhartha-khannas-projects.vercel.app/#courses"
-                  className="group/button relative inline-flex items-center justify-center gap-4 overflow-hidden rounded-sm bg-gold-main px-8 py-4 font-['Cinzel'] text-[10px] font-black tracking-[0.2em] text-black shadow-[0_5px_30px_rgba(212,175,55,0.18)] transition-all duration-500 hover:-translate-y-1 hover:bg-gold-bright hover:shadow-[0_8px_40px_rgba(212,175,55,0.35)] sm:px-10 sm:py-5"
+                  className="group/button inline-flex items-center justify-center gap-3 rounded-sm bg-gold-main px-7 py-4 font-['Cinzel'] text-[10px] font-black tracking-[0.18em] text-black shadow-[0_5px_25px_rgba(212,175,55,0.2)] transition-all duration-500 hover:-translate-y-1 hover:bg-gold-bright hover:shadow-[0_8px_35px_rgba(212,175,55,0.35)] sm:px-10 sm:py-5 sm:text-[11px]"
                 >
-                  <span>EXPLORE OUR COURSES</span>
+
+                  <span>
+                    EXPLORE OUR COURSES
+                  </span>
 
                   <ArrowRight
                     size={16}
-                    className="transition-transform duration-300 group-hover/button:translate-x-2"
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover/button:translate-x-1.5"
                   />
+
                 </a>
+
               </div>
 
-              {/* BOTTOM SUPPORTING LINE */}
-              <p className="mt-7 font-['Cinzel'] text-[9px] tracking-[0.2em] text-white/35">
-                DISCOVER <span className="mx-2 text-gold-main">•</span>
-                LEARN <span className="mx-2 text-gold-main">•</span>
-                TRANSFORM
-              </p>
+
+              {/* BOTTOM SIGNATURE */}
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-2 font-['Cinzel'] text-[8px] font-semibold tracking-[0.18em] text-white/40 sm:gap-4 sm:text-[9px] sm:tracking-[0.25em]">
+
+                <span>DISCOVER</span>
+
+                <span className="text-gold-main">✦</span>
+
+                <span>LEARN</span>
+
+                <span className="text-gold-main">✦</span>
+
+                <span>TRANSFORM</span>
+
+              </div>
+
             </div>
 
+
             {/* BOTTOM GOLD ACCENT */}
-            <div className="absolute bottom-0 left-1/2 h-[2px] w-1/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold-main/70 to-transparent" />
+
+            <div className="absolute bottom-0 left-1/2 h-[2px] w-1/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold-main/70 to-transparent transition-all duration-700 group-hover:w-2/3" />
 
           </div>
+
         </motion.div>
 
       </div>
