@@ -63,8 +63,8 @@ export const Footer = () => {
 
               <ContactLink
                 icon={<Phone size={16} />}
-                text="+1 (555) 123-4567"
-                href="tel:+15551234567"
+                text="8882175981"
+                href="tel:+918882175981"
               />
 
               <ContactLink
