@@ -1,6 +1,6 @@
 import instagram from '../../assets/featured/instagram.svg';
 import msme from '../../assets/featured/MSME.png';
-import toi from '../../assets/featured/toi-logo.png';
+import toi from '../../assets/featured/toi-logo.avif';
 import starwave from '../../assets/featured/ISO.png';
 
 const outlets = [
