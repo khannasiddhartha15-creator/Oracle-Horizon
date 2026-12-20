@@ -1,6 +1,6 @@
 import instagram from '../../assets/featured/instagram.svg';
 import moonbeam from '../../assets/featured/moonbeam.svg';
-import celestialLens from '../../assets/featured/celestial-lens.svg';
+import celestialLens from '../../assets/featured/ 95254840.png';
 import starwave from '../../assets/featured/starwave.svg';
 
 const outlets = [
