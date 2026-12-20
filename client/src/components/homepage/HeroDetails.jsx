@@ -14,9 +14,14 @@ import {
   useInView,
   useMotionValue,
   useSpring,
+  useReducedMotion,
 } from 'framer-motion';
 
-import { useEffect, useRef } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 
 // ==========================================
@@ -130,8 +135,8 @@ export const EnrollmentLinks = () => (
 
 
 // ==========================================
-// STUDENT TESTIMONIALS
-// 10 SAMPLE TESTIMONIAL DRAFTS
+// STUDENT TESTIMONIAL DATA
+// 10 ILLUSTRATIVE REVIEW DRAFTS
 // ==========================================
 
 const testimonials = [
@@ -140,86 +145,176 @@ const testimonials = [
       'Bhawna Ma’am explains Tarot in such a simple and beautiful way. Even as a beginner, I could understand the cards and their meanings. The practical examples made learning so much easier!',
     name: 'Tarot Course Learner',
     course: 'Tarot Reading',
+    initials: 'TL',
   },
   {
     quote:
       'I always had an interest in Vastu but never knew where to start. The concepts were explained step by step, with examples that I could relate to my own home. A truly enriching experience!',
     name: 'Vastu Course Learner',
     course: 'Vastu Shastra',
+    initials: 'VL',
   },
   {
     quote:
       'The best part is the way everything is explained with patience. It is not just about learning something new, but also understanding yourself better. Thank you, Bhawna Ma’am!',
     name: 'Academy Learner',
     course: 'Spiritual Learning',
+    initials: 'AL',
   },
   {
     quote:
       'I loved how the sessions connected traditional knowledge with practical understanding. The guidance was helpful, and I feel much more confident exploring my interest in Tarot.',
     name: 'Tarot Course Learner',
     course: 'Tarot & Intuition',
+    initials: 'TC',
   },
   {
     quote:
       'A very thoughtfully designed learning experience. The explanations are clear, the topics are interesting, and you feel encouraged to keep learning at your own pace.',
     name: 'Academy Learner',
     course: 'Online Learning',
+    initials: 'OL',
   },
   {
     quote:
       'Oracle Horizon has helped me look at spiritual learning from a fresh perspective. The combination of knowledge, guidance and practical application makes the experience special.',
     name: 'Academy Learner',
     course: 'Spiritual Sciences',
+    initials: 'AS',
   },
   {
     quote:
       'I was always curious about Astrology but found it difficult to understand. The way the concepts are broken down makes the subject much more approachable and interesting.',
     name: 'Astrology Learner',
     course: 'Astrology',
+    initials: 'AL',
   },
   {
     quote:
       'Learning about crystals and their traditional uses has been fascinating. I particularly appreciate the simple explanations and the structured approach to every topic.',
     name: 'Crystal Healing Learner',
     course: 'Crystal Healing',
+    initials: 'CH',
   },
   {
     quote:
       'The learning environment feels welcoming and encouraging. You can explore your interests, ask questions and gradually build confidence. Really appreciate the guidance!',
     name: 'Academy Learner',
     course: 'Personal Growth',
+    initials: 'AG',
   },
   {
     quote:
       'A lovely experience for anyone interested in understanding ancient wisdom. The sessions make complex ideas easier to follow and inspire you to continue learning.',
     name: 'Academy Learner',
     course: 'Ancient Wisdom & Learning',
+    initials: 'AW',
   },
 ];
 
 
 // ==========================================
-// SCROLLABLE STUDENT TESTIMONIAL CAROUSEL
+// SCROLLABLE AND AUTO-PLAY TESTIMONIALS
 // ==========================================
 
 export const StudentRatings = () => {
   const trackRef = useRef(null);
 
-  const scrollTestimonials = (direction) => {
-    if (!trackRef.current) return;
+  const [isPaused, setIsPaused] = useState(false);
 
-    trackRef.current.scrollBy({
-      left: direction * trackRef.current.clientWidth * 0.8,
+  const shouldReduceMotion = useReducedMotion();
+
+  // Scroll by one card
+  const scrollTestimonials = (direction) => {
+    const track = trackRef.current;
+
+    if (!track) return;
+
+    const firstCard = track.querySelector(
+      '[data-testimonial-card]'
+    );
+
+    if (!firstCard) return;
+
+    const styles = window.getComputedStyle(track);
+
+    const gap =
+      parseFloat(styles.columnGap || styles.gap || '0') || 0;
+
+    const step =
+      firstCard.getBoundingClientRect().width + gap;
+
+    track.scrollBy({
+      left: direction * step,
       behavior: 'smooth',
     });
   };
+
+
+  // Automatic carousel movement
+  useEffect(() => {
+    const track = trackRef.current;
+
+    if (!track || isPaused || shouldReduceMotion) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      const firstCard = track.querySelector(
+        '[data-testimonial-card]'
+      );
+
+      if (!firstCard) return;
+
+      const styles = window.getComputedStyle(track);
+
+      const gap =
+        parseFloat(styles.columnGap || styles.gap || '0') || 0;
+
+      const step =
+        firstCard.getBoundingClientRect().width + gap;
+
+      const maxScroll =
+        track.scrollWidth - track.clientWidth;
+
+      if (maxScroll <= 5) return;
+
+      // Reach the end, then restart from the beginning.
+      if (track.scrollLeft >= maxScroll - 5) {
+        track.scrollTo({
+          left: 0,
+          behavior: 'smooth',
+        });
+      } else if (track.scrollLeft + step >= maxScroll) {
+        track.scrollTo({
+          left: maxScroll,
+          behavior: 'smooth',
+        });
+      } else {
+        track.scrollBy({
+          left: step,
+          behavior: 'smooth',
+        });
+      }
+    }, 3800);
+
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, [isPaused, shouldReduceMotion]);
+
 
   return (
     <section
       id="testimonials"
       aria-label="Student testimonials"
-      className="relative mx-auto max-w-7xl overflow-hidden px-5 py-12 sm:px-6 sm:py-16"
+      className="relative mx-auto max-w-7xl overflow-hidden px-5 py-14 sm:px-6 sm:py-20"
     >
+
+      {/* BACKGROUND AMBIENT GLOW */}
+
+      <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-gold-main/[0.05] blur-[120px]" />
+
 
       {/* SECTION HEADER */}
 
@@ -228,7 +323,7 @@ export const StudentRatings = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
-        className="mb-9 text-center"
+        className="mb-10 text-center"
       >
 
         <p className="mb-3 font-['Cinzel'] text-[10px] font-bold tracking-[0.35em] text-gold-main">
@@ -252,7 +347,8 @@ export const StudentRatings = () => {
           of our growing learning community.
         </p>
 
-        {/* STUDENT RATING */}
+
+        {/* RATING */}
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
 
@@ -275,33 +371,40 @@ export const StudentRatings = () => {
           </span>
 
         </div>
+
       </motion.div>
 
 
-      {/* CAROUSEL NAVIGATION */}
+      {/* CAROUSEL HEADER AND NAVIGATION */}
 
       <div className="mb-5 flex items-center justify-between">
 
-        <p className="font-['Cinzel'] text-[9px] font-bold tracking-[0.2em] text-white/40">
-          STUDENT EXPERIENCES
-        </p>
+        <div>
+          <p className="font-['Cinzel'] text-[9px] font-bold tracking-[0.2em] text-white/50">
+            STUDENT EXPERIENCES
+          </p>
+
+          <p className="mt-1 text-[10px] text-white/30">
+            Real learning journeys matter.
+          </p>
+        </div>
 
         <div className="flex gap-2">
 
           <button
             type="button"
-            aria-label="Previous testimonials"
+            aria-label="Previous testimonial"
             onClick={() => scrollTestimonials(-1)}
-            className="flex size-10 items-center justify-center rounded-full border border-gold-main/25 text-gold-main transition-all hover:bg-gold-main hover:text-black"
+            className="flex size-10 items-center justify-center rounded-full border border-gold-main/30 bg-white/[0.03] text-gold-main transition-all duration-300 hover:border-gold-main hover:bg-gold-main hover:text-black"
           >
             <ChevronLeft size={19} />
           </button>
 
           <button
             type="button"
-            aria-label="Next testimonials"
+            aria-label="Next testimonial"
             onClick={() => scrollTestimonials(1)}
-            className="flex size-10 items-center justify-center rounded-full border border-gold-main/25 text-gold-main transition-all hover:bg-gold-main hover:text-black"
+            className="flex size-10 items-center justify-center rounded-full border border-gold-main/30 bg-white/[0.03] text-gold-main transition-all duration-300 hover:border-gold-main hover:bg-gold-main hover:text-black"
           >
             <ChevronRight size={19} />
           </button>
@@ -310,11 +413,23 @@ export const StudentRatings = () => {
       </div>
 
 
-      {/* TESTIMONIAL CARDS */}
+      {/* TESTIMONIAL TRACK */}
 
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 [&::-webkit-scrollbar]:hidden"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+        onFocusCapture={() => setIsPaused(true)}
+        onBlurCapture={(event) => {
+          if (
+            !event.currentTarget.contains(event.relatedTarget)
+          ) {
+            setIsPaused(false);
+          }
+        }}
+        className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 py-4 pb-6 [&::-webkit-scrollbar]:hidden"
         style={{
           scrollbarWidth: 'none',
           WebkitOverflowScrolling: 'touch',
@@ -324,59 +439,131 @@ export const StudentRatings = () => {
         {testimonials.map((item, index) => (
           <motion.article
             key={index}
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.6,
-              delay: (index % 3) * 0.1,
+            data-testimonial-card
+            initial={
+              shouldReduceMotion
+                ? false
+                : { opacity: 0, y: 25 }
+            }
+            whileInView={{
+              opacity: 1,
+              y: 0,
             }}
-            className="glass-study-panel group relative flex min-h-[245px] w-[88%] min-w-[280px] max-w-[410px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-gold-main/10 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold-main/40 hover:shadow-[0_10px_35px_rgba(212,175,55,0.08)] sm:w-[65%] sm:p-7 lg:w-[calc(33.333%-11px)]"
+            viewport={{
+              once: true,
+              amount: 0.15,
+            }}
+            animate={
+              shouldReduceMotion
+                ? {}
+                : {
+                    borderColor: [
+                      'rgba(212,175,55,0.16)',
+                      'rgba(212,175,55,0.58)',
+                      'rgba(212,175,55,0.20)',
+                      'rgba(212,175,55,0.16)',
+                    ],
+                    boxShadow: [
+                      '0 0 6px rgba(212,175,55,0.04)',
+                      '0 0 18px rgba(212,175,55,0.17)',
+                      '0 0 10px rgba(212,175,55,0.07)',
+                      '0 0 6px rgba(212,175,55,0.04)',
+                    ],
+                  }
+            }
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : {
+                    opacity: {
+                      duration: 0.6,
+                      delay: (index % 3) * 0.08,
+                    },
+                    y: {
+                      duration: 0.6,
+                    },
+                    borderColor: {
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: (index % 5) * 0.35,
+                    },
+                    boxShadow: {
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: (index % 5) * 0.35,
+                    },
+                  }
+            }
+            className="group relative flex min-h-[300px] w-[88%] min-w-[280px] max-w-[390px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[24px] border bg-gradient-to-br from-[#19150d] via-[#100f0b] to-[#090909] p-6 transition-colors duration-500 sm:w-[60%] sm:p-7 lg:w-[calc(33.333%-14px)]"
           >
 
-            {/* DECORATIVE QUOTE */}
+            {/* INNER AMBIENT GLOW */}
 
-            <div className="pointer-events-none absolute right-5 top-2 font-serif text-7xl leading-none text-gold-main/10">
+            <div className="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-gold-main/10 opacity-30 blur-[60px] transition-opacity duration-700 group-hover:opacity-80" />
+
+
+            {/* LARGE DECORATIVE QUOTE */}
+
+            <div className="pointer-events-none absolute right-5 top-1 font-serif text-[110px] leading-none text-gold-main/[0.07]">
               “
+            </div>
+
+
+            {/* TOP BADGES */}
+
+            <div className="relative z-10 flex items-center justify-between gap-3">
+
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold-main/20 bg-gold-main/[0.06] px-3 py-1.5">
+                <span className="size-1.5 rounded-full bg-gold-main shadow-[0_0_8px_rgba(212,175,55,0.8)]" />
+
+                <span className="font-['Cinzel'] text-[9px] font-bold tracking-[0.14em] text-gold-main">
+                  STUDENT STORY
+                </span>
+              </div>
+
+              <div className="flex items-center gap-0.5">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star
+                    key={star}
+                    size={12}
+                    className="fill-current text-gold-main"
+                  />
+                ))}
+              </div>
+
             </div>
 
 
             {/* REVIEW CONTENT */}
 
-            <div className="relative z-10">
+            <div className="relative z-10 my-7">
 
-              <div className="mb-5 flex items-center gap-1">
-                <Star
-                  size={15}
-                  className="fill-current text-gold-main"
-                />
+              <div className="mb-3 h-px w-10 bg-gradient-to-r from-gold-main/70 to-transparent" />
 
-                <span className="text-[10px] font-bold tracking-widest text-gold-main/80">
-                  STUDENT EXPERIENCE
-                </span>
-              </div>
-
-              <p className="font-['Cormorant_Garamond'] text-lg leading-relaxed text-white/75 italic">
+              <p className="font-['Cormorant_Garamond'] text-lg leading-relaxed text-white/80 italic sm:text-xl">
                 “{item.quote}”
               </p>
 
             </div>
 
 
-            {/* STUDENT DETAILS */}
+            {/* STUDENT PROFILE */}
 
-            <div className="relative z-10 mt-7 flex items-center gap-3 border-t border-white/10 pt-4">
+            <div className="relative z-10 mt-auto flex items-center gap-3 border-t border-gold-main/15 pt-5">
 
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold-main/30 bg-gold-main/10">
-                <GraduationCap
-                  size={18}
-                  className="text-gold-main"
-                />
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-full border border-gold-main/40 bg-gradient-to-br from-gold-main/20 to-transparent shadow-[0_0_18px_rgba(212,175,55,0.10)]">
+
+                <span className="font-['Cinzel'] text-xs font-bold tracking-wide text-gold-bright">
+                  {item.initials}
+                </span>
+
               </div>
 
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
 
-                <p className="truncate font-['Cinzel'] text-xs font-bold text-gold-bright">
+                <p className="truncate font-['Cinzel'] text-[11px] font-bold tracking-wide text-gold-bright">
                   {item.name}
                 </p>
 
@@ -385,12 +572,18 @@ export const StudentRatings = () => {
                 </p>
 
               </div>
+
+              <GraduationCap
+                size={20}
+                className="shrink-0 text-gold-main/50 transition-colors duration-300 group-hover:text-gold-main"
+              />
+
             </div>
 
 
-            {/* BOTTOM GOLD ACCENT */}
+            {/* BOTTOM GLOW LINE */}
 
-            <div className="absolute bottom-0 left-1/2 h-px w-0 -translate-x-1/2 bg-gold-main transition-all duration-500 group-hover:w-2/3" />
+            <div className="absolute bottom-0 left-1/2 h-[2px] w-1/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold-main to-transparent opacity-50 transition-all duration-700 group-hover:w-2/3 group-hover:opacity-100" />
 
           </motion.article>
         ))}
@@ -398,11 +591,19 @@ export const StudentRatings = () => {
       </div>
 
 
-      {/* SWIPE INSTRUCTION */}
+      {/* CAROUSEL FOOTER */}
 
-      <p className="mt-2 text-center font-['Cinzel'] text-[9px] tracking-[0.2em] text-white/30">
-        SWIPE OR USE THE ARROWS TO EXPLORE
-      </p>
+      <div className="mt-3 flex items-center justify-center gap-2">
+
+        <span className="size-1.5 animate-pulse rounded-full bg-gold-main" />
+
+        <p className="font-['Cinzel'] text-[9px] tracking-[0.2em] text-white/35">
+          {isPaused
+            ? 'TESTIMONIAL AUTOPLAY PAUSED'
+            : 'SWIPE OR USE THE ARROWS TO EXPLORE'}
+        </p>
+
+      </div>
 
     </section>
   );
