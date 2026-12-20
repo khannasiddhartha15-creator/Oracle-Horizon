@@ -29,40 +29,64 @@ export const Instructor = () => {
 
         {/* INSTRUCTOR IMAGE */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 25, scale: 0.97 }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 25, scale: 0.97 }
+          }
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="mx-auto w-full max-w-[250px] sm:max-w-[300px] lg:max-w-[390px]"
         >
           <div className="group relative">
+
+            {/* IMAGE GLOW */}
             <div className="pointer-events-none absolute -inset-3 rounded-[30px] bg-gold-main/10 opacity-50 blur-2xl transition-opacity duration-700 group-hover:opacity-100" />
 
+            {/* IMAGE FRAME */}
             <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] border border-gold-main/30 bg-[#0d0c09] shadow-[0_15px_50px_rgba(0,0,0,0.4)]">
+
               <motion.img
                 src={instructorImage}
                 alt="Bhawna Sahni, Co-Founder of Oracle Horizon Academy"
                 loading="lazy"
                 className="size-full object-cover object-center"
-                whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-                transition={{ duration: 0.7, ease: 'easeOut' }}
+                whileHover={
+                  shouldReduceMotion ? {} : { scale: 1.04 }
+                }
+                transition={{
+                  duration: 0.7,
+                  ease: 'easeOut',
+                }}
               />
 
+              {/* IMAGE OVERLAY */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
 
+              {/* GOLD ACCENT */}
               <div className="absolute bottom-0 left-1/2 h-[2px] w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold-main to-transparent" />
             </div>
 
+            {/* DECORATIVE CORNER */}
             <div className="pointer-events-none absolute -bottom-3 -right-3 -z-10 size-20 rounded-2xl border border-gold-main/25 sm:size-28" />
+
           </div>
         </motion.div>
 
         {/* INSTRUCTOR DETAILS */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 25 }
+          }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
+          transition={{
+            duration: 0.8,
+            delay: 0.1,
+          }}
           className="min-w-0 space-y-5 sm:space-y-6"
         >
 
@@ -124,12 +148,18 @@ export const Instructor = () => {
               {expertise.map((skill, index) => (
                 <motion.li
                   key={skill}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, y: 12 }
+                  }
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
                     duration: 0.4,
-                    delay: shouldReduceMotion ? 0 : index * 0.06,
+                    delay: shouldReduceMotion
+                      ? 0
+                      : index * 0.06,
                   }}
                   className="flex min-h-[46px] items-center gap-2.5 rounded-lg border border-gold-main/15 bg-white/[0.025] px-3 py-2 text-left text-xs leading-relaxed text-white/75 transition-all duration-300 hover:border-gold-main/40 hover:bg-gold-main/[0.07] sm:text-sm"
                 >
@@ -138,14 +168,15 @@ export const Instructor = () => {
                     aria-hidden="true"
                     className="shrink-0 text-gold-main"
                   />
+
                   <span>{skill}</span>
                 </motion.li>
               ))}
             </ul>
           </div>
 
-          {/* CLOSING MESSAGE */}
-          <p className="text-left text-sm leading-6 text-white/65 sm:text-base sm:leading-7">
+          {/* CLOSING MESSAGE - DESKTOP AND TABLET ONLY */}
+          <p className="hidden text-left text-sm leading-6 text-white/65 sm:block sm:text-base sm:leading-7">
             As the Co-Founder of Oracle Horizon Academy, Bhawna is dedicated
             to empowering aspiring learners with the knowledge, confidence
             and skills to explore their spiritual journey and turn their
