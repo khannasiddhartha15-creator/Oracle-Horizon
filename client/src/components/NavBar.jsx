@@ -1,7 +1,8 @@
+
 import React, { useState, useEffect } from "react";
-import { GraduationCap, Menu, X } from "lucide-react"
+import { GraduationCap, Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "../assets/Logo.png"
+import logo from "../assets/Logo.png";
 
 const NavBar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -9,19 +10,22 @@ const NavBar = () => {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const navLinks = [
+    { name: "Courses", href: "#courses" },
+    { name: "Curriculum", href: "#curriculum" },
+    { name: "Instructors", href: "#instructors" },
+    { name: "Testimonials", href: "#testimonials" },
+  ];
+
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      
-      // Determine if we are scrolled down from top to apply styling
-      if (currentScrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
 
-      // Hide navbar when scrolling down, show when scrolling up
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      setIsScrolled(currentScrollY > 50);
+
+      if (isMobileMenuOpen) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsVisible(false);
       } else {
         setIsVisible(true);
@@ -32,96 +36,183 @@ const NavBar = () => {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, [lastScrollY, isMobileMenuOpen]);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+
     return () => {
-      document.body.style.overflow = "unset";
-    }
+      document.body.style.overflow = "";
+    };
   }, [isMobileMenuOpen]);
+
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
     <>
-      <motion.nav 
+      {/* MAIN NAVIGATION */}
+      <motion.nav
         initial={{ y: 0 }}
-        animate={{ 
-          y: isVisible ? 0 : "-100%",
-          backgroundColor: isScrolled ? "rgba(10, 8, 14, 0.85)" : "rgba(10, 8, 14, 0)",
-          backdropFilter: isScrolled ? "blur(16px)" : "blur(0px)",
-          borderBottom: isScrolled ? "1px solid rgba(212,175,55,0.15)" : "1px solid rgba(212,175,55,0)"
+        animate={{
+          y: isVisible || isMobileMenuOpen ? 0 : "-100%",
+          backgroundColor: isScrolled
+            ? "rgba(8, 6, 11, 0.94)"
+            : "rgba(8, 6, 11, 0.28)",
+          backdropFilter: isScrolled ? "blur(22px)" : "blur(8px)",
+          borderBottom: isScrolled
+            ? "1px solid rgba(212,175,55,0.28)"
+            : "1px solid rgba(212,175,55,0.10)",
         }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 w-full z-50 px-6 md:px-8 flex justify-between items-center h-20 md:h-24 shadow-xl"
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-0 z-50 flex h-20 w-full items-center justify-between px-5 shadow-[0_8px_35px_rgba(0,0,0,0.25)] sm:px-8 md:h-24 md:px-12"
       >
-        {/* LOGO CONTAINER: Fixed width placeholder, absolute image hangs over the edge */}
-        <div className="relative w-24 md:w-32 h-full flex items-center">
-         <img 
-            src={logo} 
-            alt="logo" 
-            className="absolute top-1/2 -translate-y-1/2 -left-2 md:-left-4 w-full h-auto pointer-events-none drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]"
+        {/* NAVBAR GOLDEN LIGHT */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#d4af37]/60 to-transparent" />
+
+        {/* LOGO */}
+        <a
+          href="/"
+          aria-label="Oracle Horizon Home"
+          className="relative z-10 flex h-full w-32 shrink-0 items-center md:w-44"
+        >
+          <motion.img
+            src={logo}
+            alt="Oracle Horizon"
+            animate={{
+              filter: [
+                "drop-shadow(0 0 5px rgba(212,175,55,0.15))",
+                "drop-shadow(0 0 14px rgba(212,175,55,0.38))",
+                "drop-shadow(0 0 5px rgba(212,175,55,0.15))",
+              ],
+            }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="max-h-[76px] w-full object-contain brightness-0 invert md:max-h-[88px]"
           />
-        </div>
-        
-        {/* DESKTOP MENU */}
-        <div className="hidden md:flex gap-8 font-['Cinzel'] text-[10px] tracking-widest text-gold-bright/60">
-         <a href="#courses" className="hover:text-gold-main transition-colors">Courses</a>
-         <a href="#curriculum" className="hover:text-gold-main transition-colors">CURRICULUM</a>
-         <a href="#instructors" className="hover:text-gold-main transition-colors">Instructors</a>
-         <a href="#testimonials" className="hover:text-gold-main transition-colors">Testimonials</a>
-        </div>
-        
-        <div className="hidden md:flex bg-gold-main/10 border border-gold-main/30 px-4 py-2 rounded-full items-center gap-2 hover:bg-gold-main/20 transition-colors cursor-pointer">
-           <GraduationCap size={16} className="text-gold-main" />
-           <span className="text-[10px] font-bold tracking-widest text-gold-main uppercase">Student Portal</span>
+        </a>
+
+        {/* DESKTOP NAVIGATION */}
+        <div className="hidden items-center gap-7 lg:gap-10 md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="group relative py-3 font-['Manrope'] text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 transition-colors duration-300 hover:text-[#fcf6ba]"
+            >
+              {link.name}
+
+              <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-gradient-to-r from-[#aa771c] via-[#fcf6ba] to-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.8)] transition-all duration-300 group-hover:w-full" />
+            </a>
+          ))}
         </div>
 
-        {/* MOBILE MENU TOGGLE */}
-        <button 
-          className="md:hidden text-gold-main p-2"
-          onClick={() => setIsMobileMenuOpen(true)}
+        {/* STUDENT PORTAL */}
+        <a
+          href="/student"
+          className="group hidden items-center gap-2.5 rounded-full border border-[#d4af37]/60 bg-gradient-to-r from-[#d4af37]/15 to-[#fcf6ba]/[0.05] px-5 py-3 font-['Manrope'] text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#fcf6ba] shadow-[0_0_15px_rgba(212,175,55,0.08)] transition-all duration-300 hover:border-[#fcf6ba] hover:bg-[#d4af37]/25 hover:shadow-[0_0_25px_rgba(212,175,55,0.35)] lg:flex"
         >
-          <Menu size={24} />
+          <GraduationCap
+            size={17}
+            className="transition-transform duration-300 group-hover:-translate-y-0.5"
+          />
+          Student Portal
+          <ArrowUpRight
+            size={13}
+            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </a>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded={isMobileMenuOpen}
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#fcf6ba] transition-all duration-300 hover:bg-[#d4af37]/20 md:hidden"
+        >
+          <Menu size={23} />
         </button>
       </motion.nav>
 
       {/* MOBILE FULLSCREEN MENU */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-[100] bg-[#0f0814]/95 backdrop-blur-2xl flex flex-col items-center justify-center outline-none"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#08060b]/[0.98] px-6 backdrop-blur-3xl"
           >
-            <button 
-              className="absolute top-8 right-8 text-gold-main p-2"
-              onClick={() => setIsMobileMenuOpen(false)}
+            {/* Background glows */}
+            <div className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-[#d4af37]/10 blur-[120px]" />
+            <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-[#d4af37]/10 blur-[120px]" />
+
+            {/* Gold top line */}
+            <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d4af37] to-transparent shadow-[0_0_20px_rgba(212,175,55,0.8)]" />
+
+            {/* Close button */}
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              onClick={closeMobileMenu}
+              className="absolute right-7 top-7 flex h-12 w-12 items-center justify-center rounded-full border border-[#d4af37]/40 text-[#fcf6ba] transition-all duration-300 hover:rotate-90 hover:bg-[#d4af37]/15"
             >
-              <X size={32} />
+              <X size={25} />
             </button>
 
-            <div className="flex flex-col items-center gap-10 font-['Cinzel'] text-2xl tracking-widest text-gold-bright/80">
-              <a href="#courses" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gold-main transition-colors uppercase">Courses</a>
-              <a href="#curriculum" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gold-main transition-colors uppercase">Curriculum</a>
-              <a href="#instructors" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gold-main transition-colors uppercase">Instructors</a>
-              <a href="#testimonials" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gold-main transition-colors uppercase">Testimonials</a>
-              
-              <div className="mt-8 bg-gold-main text-black px-8 py-4 rounded-full flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(212,175,55,0.4)]">
-                 <GraduationCap size={20} />
-                 <span className="text-xs font-black tracking-widest uppercase">Student Portal</span>
-              </div>
+            {/* Mobile logo */}
+            <motion.img
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              src={logo}
+              alt="Oracle Horizon"
+              className="mb-12 h-24 max-w-[230px] object-contain brightness-0 invert drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]"
+            />
+
+            {/* Mobile links */}
+            <div className="relative flex w-full max-w-sm flex-col items-center gap-7">
+              {navLinks.map((link, index) => (
+                <motion.a
+                  key={link.name}
+                  href={link.href}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.09, duration: 0.35 }}
+                  onClick={closeMobileMenu}
+                  className="group relative py-2 font-['Cinzel'] text-xl font-bold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:text-[#fcf6ba]"
+                >
+                  {link.name}
+
+                  <span className="absolute -bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-[#aa771c] via-[#fcf6ba] to-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.8)] transition-all duration-300 group-hover:w-full" />
+                </motion.a>
+              ))}
+            </div>
+
+            {/* Mobile portal button */}
+            <motion.a
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45 }}
+              href="/student"
+              onClick={closeMobileMenu}
+              className="mt-12 flex items-center gap-3 rounded-full border border-[#fcf6ba] bg-gradient-to-r from-[#d4af37] to-[#aa771c] px-8 py-4 font-['Manrope'] text-xs font-extrabold uppercase tracking-[0.14em] text-black shadow-[0_0_25px_rgba(212,175,55,0.35)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(212,175,55,0.65)]"
+            >
+              <GraduationCap size={19} />
+              Student Portal
+              <ArrowUpRight size={15} />
+            </motion.a>
+
+            {/* Bottom decoration */}
+            <div className="absolute bottom-10 flex items-center gap-3 font-['Cormorant_Garamond'] text-sm italic tracking-[0.2em] text-[#fcf6ba]/70">
+              <Sparkles size={14} />
+              Learn. Evolve. Empower.
+              <Sparkles size={14} />
             </div>
           </motion.div>
         )}
       </AnimatePresence>
     </>
-  )
-}
+  );
+};
 
-export default NavBar
+export default NavBar;
