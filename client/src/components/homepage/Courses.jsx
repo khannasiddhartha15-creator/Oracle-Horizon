@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   ArrowUpRight,
@@ -80,7 +81,10 @@ const cardVariants = {
 
 const PlanCard = ({ course, plan, language }) => {
   const content = plan[language] ?? plan.en;
-  const isPremium = plan.name === 'Premium';
+
+  const isTarot = course.id === 'tarot';
+  const isPremium = plan.name === 'Premium' || isTarot;
+
   const Icon = isPremium ? Crown : Sparkles;
 
   const subject = encodeURIComponent(
@@ -98,8 +102,8 @@ const PlanCard = ({ course, plan, language }) => {
       }`}
     >
       {isPremium && (
-        <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-linear-to-r from-gold-bright to-gold-main px-4 py-1 font-['Cinzel'] text-[10px] font-black tracking-[0.25em] whitespace-nowrap text-black uppercase shadow-lg">
-          Recommended
+        <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-linear-to-r from-gold-bright to-gold-main px-5 py-1.5 font-['Cinzel'] text-[10px] font-black tracking-[0.25em] whitespace-nowrap text-black uppercase shadow-lg">
+          {isTarot ? 'Premium' : 'Recommended'}
         </span>
       )}
 
@@ -116,7 +120,11 @@ const PlanCard = ({ course, plan, language }) => {
           </div>
         )}
 
-        <div className="flex items-center gap-3">
+        <div
+          className={`flex items-center gap-3 ${
+            isTarot ? 'justify-center text-center' : ''
+          }`}
+        >
           <span
             className={`grid size-11 shrink-0 place-items-center rounded-xl border ${
               isPremium
@@ -137,48 +145,59 @@ const PlanCard = ({ course, plan, language }) => {
 
         <p
           lang={language}
-          className="mt-3 text-sm leading-relaxed text-white/65"
+          className={`mt-3 text-sm leading-relaxed text-white/65 ${
+            isTarot ? 'text-center' : ''
+          }`}
         >
           {content.description}
         </p>
 
-        <div className="my-6 rounded-2xl border border-gold-main/15 bg-black/25 px-5 py-4">
-          {plan.price ? (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="font-['Cinzel'] text-4xl font-black text-white">
-                ${plan.price}
+        {!isTarot && (
+          <div className="my-6 rounded-2xl border border-gold-main/15 bg-black/25 px-5 py-4">
+            {plan.price ? (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="font-['Cinzel'] text-4xl font-black text-white">
+                  ${plan.price}
+                </span>
+
+                <s className="text-base text-white/40">
+                  ${plan.oldPrice}
+                </s>
+
+                <span className="ml-auto rounded-full border border-gold-main/30 bg-gold-main/10 px-3 py-1 text-[10px] font-bold tracking-wider text-gold-bright uppercase">
+                  {plan.discount}
+                </span>
+
+                {saving > 0 && (
+                  <p className="basis-full text-xs text-gold-bright/70">
+                    You save ${saving}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <span className="text-sm text-gold-bright/80">
+                Pricing to be announced
               </span>
-
-              <s className="text-base text-white/40">
-                ${plan.oldPrice}
-              </s>
-
-              <span className="ml-auto rounded-full border border-gold-main/30 bg-gold-main/10 px-3 py-1 text-[10px] font-bold tracking-wider text-gold-bright uppercase">
-                {plan.discount}
-              </span>
-
-              {saving > 0 && (
-                <p className="basis-full text-xs text-gold-bright/70">
-                  You save ${saving}
-                </p>
-              )}
-            </div>
-          ) : (
-            <span className="text-sm text-gold-bright/80">
-              Pricing to be announced
-            </span>
-          )}
-        </div>
+            )}
+          </div>
+        )}
 
         <ul
           lang={language}
-          className="grow space-y-3 text-sm text-white/80"
+          className={`grow space-y-3 text-sm text-white/80 ${
+            isTarot ? 'text-center' : ''
+          }`}
         >
-          {content.features.map((feature, index) => {
+          {(content.features ?? []).map((feature, index) => {
             const isInherited = isPremium && index === 0;
 
             return (
-              <li key={feature} className="flex items-start gap-3">
+              <li
+                key={feature}
+                className={`flex items-start gap-3 ${
+                  isTarot ? 'justify-center' : ''
+                }`}
+              >
                 <span
                   aria-hidden="true"
                   className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-gold-main/40 bg-gold-main/10"
@@ -339,7 +358,6 @@ export const Courses = () => {
               }
               className={`relative isolate flex min-h-14 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-2xl border px-2 py-2 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-main sm:rounded-full ${tabStyle}`}
             >
-              {/* Moving golden selection background */}
               {isSelected && (
                 <motion.span
                   layoutId="active-course-highlight"
@@ -388,8 +406,20 @@ export const Courses = () => {
             className="mt-12 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-main"
           >
             {/* COURSE HEADING AND LANGUAGE */}
-            <div className="mb-9 flex flex-wrap items-center justify-between gap-4">
-              <div className="border-l-2 border-gold-main/60 pl-4">
+            <div
+              className={`mb-9 flex flex-col items-center gap-5 ${
+                activeCourse.id === 'tarot'
+                  ? 'text-center'
+                  : 'sm:flex-row sm:justify-between'
+              }`}
+            >
+              <div
+                className={
+                  activeCourse.id === 'tarot'
+                    ? 'w-full text-center'
+                    : 'border-l-2 border-gold-main/60 pl-4'
+                }
+              >
                 <p className="font-['Cinzel'] text-xl font-bold text-gold-bright sm:text-2xl">
                   {activeCourse.name} Plans
                 </p>
@@ -403,7 +433,7 @@ export const Courses = () => {
                 <div
                   role="group"
                   aria-label="Plan language"
-                  className="flex gap-1 rounded-full border border-gold-main/25 bg-black/30 p-1"
+                  className="mx-auto flex gap-1 rounded-full border border-gold-main/25 bg-black/30 p-1"
                 >
                   {languages.map(({ id, label }) => (
                     <button
@@ -425,8 +455,14 @@ export const Courses = () => {
               )}
             </div>
 
-            {/* PLAN CARDS WITH STAGGERED ANIMATION */}
-            <div className="grid gap-8 sm:grid-cols-2 sm:gap-7">
+            {/* PLAN CARDS */}
+            <div
+              className={`grid gap-8 sm:gap-7 ${
+                activeCourse.id === 'tarot'
+                  ? 'grid-cols-1 justify-items-center'
+                  : 'sm:grid-cols-2'
+              }`}
+            >
               {activeCourse.plans.map((plan, index) => (
                 <motion.div
                   key={`${activeCourse.id}-${plan.name}`}
@@ -434,6 +470,11 @@ export const Courses = () => {
                   variants={cardVariants}
                   initial="hidden"
                   animate="visible"
+                  className={
+                    activeCourse.id === 'tarot'
+                      ? 'w-full max-w-xl'
+                      : 'w-full'
+                  }
                 >
                   <PlanCard
                     course={activeCourse}
