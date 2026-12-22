@@ -17,6 +17,8 @@ import { courseCategories } from './courseData';
 
 const CONTACT_EMAIL = 'Oraclehorizon12@gmail.com';
 
+const CONTACT_URL = 'https://oraclehorizon.graphy.com/contactus';
+
 const categoryIcons = {
   tarot: Layers,
   vastu: Compass,
@@ -86,10 +88,6 @@ const PlanCard = ({ course, plan, language }) => {
   const isPremium = plan.name === 'Premium' || isTarot;
 
   const Icon = isPremium ? Crown : Sparkles;
-
-  const subject = encodeURIComponent(
-    `${course.name} — ${plan.name} plan inquiry`
-  );
 
   const saving = plan.price ? plan.oldPrice - plan.price : 0;
 
@@ -220,7 +218,9 @@ const PlanCard = ({ course, plan, language }) => {
         </ul>
 
         <a
-          href={`mailto:${CONTACT_EMAIL}?subject=${subject}`}
+          href={CONTACT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={`Ask about ${course.name} ${plan.name}`}
           className={`mt-7 flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-xs font-black tracking-[0.2em] uppercase transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-main ${
             isPremium
