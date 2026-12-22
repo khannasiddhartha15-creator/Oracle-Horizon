@@ -25,11 +25,11 @@ const Footer = () => {
       { name: "FAQs", href: "/faq" },
     ],
     "Quick Links": [
-      { name: "About Us", href: "/about" },
-      { name: "Contact Us", href: "/contact" },
-      { name: "We're Hiring", href: "/careers" },
-      { name: "Privacy Policy", href: "/privacy-policy" },
-      { name: "Terms & Conditions", href: "/terms" },
+      { name: "About Us", href: "https://oraclehorizon.graphy.com/n/pages/aboutus" },
+      { name: "Contact Us", href: "https://oraclehorizon.graphy.com/contactus" },
+      { name: "We're Hiring", href: "https://oraclehorizon.graphy.com/contactus" },
+      { name: "Privacy Policy", href: "https://oraclehorizon.graphy.com/privacypolicy" },
+      { name: "Terms & Conditions", href: "https://oraclehorizon.graphy.com/termsofuse" },
     ],
   };
 
