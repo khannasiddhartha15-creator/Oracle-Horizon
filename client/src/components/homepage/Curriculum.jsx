@@ -298,7 +298,7 @@ export const Curriculum = () => {
               <div className="mt-8 sm:mt-10">
 
                 <a
-                  href="https://oracle-horizon-dblzzwomu-siddhartha-khannas-projects.vercel.app/#courses"
+                  href="https://oraclehorizon.graphy.com/courses"
                   className="group/button inline-flex items-center justify-center gap-3 rounded-sm bg-gold-main px-7 py-4 font-['Cinzel'] text-[10px] font-black tracking-[0.18em] text-black shadow-[0_5px_25px_rgba(212,175,55,0.2)] transition-all duration-500 hover:-translate-y-1 hover:bg-gold-bright hover:shadow-[0_8px_35px_rgba(212,175,55,0.35)] sm:px-10 sm:py-5 sm:text-[11px]"
                 >
 
