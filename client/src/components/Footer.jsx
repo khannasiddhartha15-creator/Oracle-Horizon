@@ -27,6 +27,7 @@ const Footer = () => {
     "Quick Links": [
       { name: "About Us", href: "/about" },
       { name: "Contact Us", href: "/contact" },
+      { name: "We're Hiring", href: "/careers" },
       { name: "Privacy Policy", href: "/privacy-policy" },
       { name: "Terms & Conditions", href: "/terms" },
     ],
@@ -41,7 +42,6 @@ const Footer = () => {
 
   return (
     <footer className="relative isolate overflow-hidden bg-[#050505] text-white">
-
       {/* Ambient golden glow */}
       <div className="pointer-events-none absolute -top-40 left-[12%] h-[450px] w-[450px] rounded-full bg-amber-400/20 blur-[150px]" />
       <div className="pointer-events-none absolute right-[-120px] top-[20%] h-[450px] w-[450px] rounded-full bg-yellow-500/15 blur-[160px]" />
@@ -70,10 +70,8 @@ const Footer = () => {
       )}
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 pb-8 pt-16 sm:px-10 lg:px-12">
-
         {/* Footer columns */}
         <div className="grid grid-cols-1 gap-12 border-b border-white/20 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-
           {/* Brand */}
           <div className="lg:col-span-1">
             <motion.div
