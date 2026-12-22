@@ -1,6 +1,7 @@
 
 import basicThumb from '../../assets/Basic.png';
 import premiumThumb from '../../assets/Premium.png';
+import tarotCover from '../../assets/tarotcover.png';
 
 export const courseCategories = [
   {
@@ -12,6 +13,7 @@ export const courseCategories = [
       {
         name: 'Advanced Tarot Card Reading',
         title: 'Master the Art of Tarot',
+        thumbnail: tarotCover,
         price: 25999,
         oldPrice: 35000,
         discount: '26% OFF',
