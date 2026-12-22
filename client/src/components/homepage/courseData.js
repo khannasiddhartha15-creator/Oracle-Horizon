@@ -6,7 +6,8 @@ export const courseCategories = [
   {
     id: 'tarot',
     name: 'Tarot',
-    summary: 'Explore tarot reading and develop confidence in your interpretations.',
+    summary:
+      'Explore tarot reading and develop confidence in your interpretations.',
     plans: [
       {
         name: 'Advanced Tarot Card Reading',
@@ -24,16 +25,19 @@ export const courseCategories = [
       },
     ],
   },
+
   {
     id: 'vastu',
     name: 'Vastu',
-    summary: 'Explore these sample plan outlines and contact us for enrollment details.',
+    summary:
+      'Explore these sample plan outlines and contact us for enrollment details.',
     plans: [
       {
-        name: 'Advance',
+        name: 'Advanced',
         thumbnail: basicThumb,
         en: {
-          description: 'Get familiar with Vastu principles for everyday spaces.',
+          description:
+            'Get familiar with Vastu principles for everyday spaces.',
           features: [
             'Vastu Shastra foundations',
             'Directions and the five elements',
@@ -45,9 +49,10 @@ export const courseCategories = [
         name: 'Premium',
         thumbnail: premiumThumb,
         en: {
-          description: 'Build on the foundations with more detailed layout analysis.',
+          description:
+            'Build on the foundations with more detailed layout analysis.',
           features: [
-            'Everything in Basic',
+            'Everything in Advanced',
             'Residential and workspace layouts',
             'Case studies and practical adjustments',
           ],
@@ -55,6 +60,7 @@ export const courseCategories = [
       },
     ],
   },
+
   {
     id: 'astrology',
     name: 'Astrology',
@@ -64,7 +70,8 @@ export const courseCategories = [
       {
         name: 'Basic',
         en: {
-          description: 'Start with the building blocks of a birth chart.',
+          description:
+            'Start with the building blocks of a birth chart.',
           features: [
             'Zodiac signs and planets',
             'The twelve houses',
@@ -75,7 +82,8 @@ export const courseCategories = [
       {
         name: 'Premium',
         en: {
-          description: 'Practice putting chart elements together into an interpretation.',
+          description:
+            'Practice putting chart elements together into an interpretation.',
           features: [
             'Everything in Basic',
             'Planetary aspects and transits',
@@ -85,6 +93,7 @@ export const courseCategories = [
       },
     ],
   },
+
   {
     id: 'crystal-healing',
     name: 'Crystal Healing',
@@ -94,7 +103,8 @@ export const courseCategories = [
       {
         name: 'Basic',
         en: {
-          description: 'Explore crystals and their traditional uses in spiritual practice.',
+          description:
+            'Explore crystals and their traditional uses in spiritual practice.',
           features: [
             'Identifying common crystals',
             'Crystal care and storage',
@@ -105,7 +115,8 @@ export const courseCategories = [
       {
         name: 'Premium',
         en: {
-          description: 'Develop a more intentional personal practice with crystals.',
+          description:
+            'Develop a more intentional personal practice with crystals.',
           features: [
             'Everything in Basic',
             'Crystal grids and layouts',
