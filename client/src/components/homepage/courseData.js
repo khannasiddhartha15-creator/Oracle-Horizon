@@ -30,7 +30,7 @@ export const courseCategories = [
     summary: 'Explore these sample plan outlines and contact us for enrollment details.',
     plans: [
       {
-        name: 'Basic',
+        name: 'Advance',
         thumbnail: basicThumb,
         en: {
           description: 'Get familiar with Vastu principles for everyday spaces.',
