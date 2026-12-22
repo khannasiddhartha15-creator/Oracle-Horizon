@@ -12,117 +12,156 @@ export function Starfield() {
     if (!ctx) return;
 
     let stars = [];
-    let frameId;
-    let lastFrameTime = 0;
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
+    let frame = null;
+    let lastFrame = 0;
+    let isVisible = !document.hidden;
 
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
-    ).matches;
+    );
 
-    // Fewer particles on mobile
-    const STAR_COUNT = isMobile ? 65 : 150;
+    const isMobile = () => window.innerWidth <= 768;
 
-    // Limit animation workload
-    const FRAME_INTERVAL = isMobile ? 1000 / 30 : 1000 / 45;
+    const createStars = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
 
-    const resizeCanvas = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
 
-      // Prevent excessive rendering resolution on high-DPI phones
-      dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+      const count = isMobile() ? 65 : 120;
 
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      stars = Array.from({ length: STAR_COUNT }, () => ({
+      stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: Math.random() * 1.3 + 0.3,
+        size: Math.random() * 1.3 + 0.2,
+        opacity: Math.random() * 0.7 + 0.2,
+        speed: Math.random() * 0.15 + 0.03,
         phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.15 + 0.04,
       }));
 
-      draw(0);
+      drawStatic();
     };
 
-    const draw = (time) => {
+    const drawBackground = () => {
       ctx.fillStyle = '#0f0814';
-      ctx.fillRect(0, 0, width, height);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    };
+
+    const drawStatic = () => {
+      drawBackground();
 
       stars.forEach((star) => {
-        if (!prefersReducedMotion) {
-          star.y -= star.speed;
-
-          if (star.y < 0) {
-            star.y = height;
-            star.x = Math.random() * width;
-          }
-        }
-
-        const opacity = prefersReducedMotion
-          ? 0.65
-          : 0.25 + Math.abs(Math.sin(time * 0.001 + star.phase)) * 0.55;
-
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(212, 175, 55, ${opacity})`;
+        ctx.fillStyle = `rgba(212, 175, 55, ${star.opacity})`;
         ctx.fill();
       });
     };
 
-    const animate = (time) => {
-      if (document.hidden) return;
+    const draw = (timestamp) => {
+      if (!isVisible) return;
 
-      if (time - lastFrameTime >= FRAME_INTERVAL) {
-        draw(time);
-        lastFrameTime = time;
+      const fps = isMobile() ? 30 : 45;
+      const interval = 1000 / fps;
+
+      if (timestamp - lastFrame < interval) {
+        frame = requestAnimationFrame(draw);
+        return;
       }
 
-      frameId = requestAnimationFrame(animate);
+      lastFrame = timestamp;
+
+      drawBackground();
+
+      stars.forEach((star) => {
+        star.y -= star.speed;
+
+        if (star.y < 0) {
+          star.y = canvas.height;
+          star.x = Math.random() * canvas.width;
+        }
+
+        const twinkle =
+          0.35 + Math.abs(Math.sin(timestamp * 0.001 + star.phase)) * 0.65;
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${star.opacity * twinkle})`;
+        ctx.fill();
+      });
+
+      frame = requestAnimationFrame(draw);
     };
 
     const startAnimation = () => {
-      cancelAnimationFrame(frameId);
+      if (!isVisible || prefersReducedMotion.matches) {
+        drawStatic();
+        return;
+      }
 
-      if (!document.hidden && !prefersReducedMotion) {
-        lastFrameTime = 0;
-        frameId = requestAnimationFrame(animate);
-      } else {
-        draw(0);
+      if (frame !== null) return;
+
+      lastFrame = 0;
+      frame = requestAnimationFrame(draw);
+    };
+
+    const stopAnimation = () => {
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
       }
     };
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        cancelAnimationFrame(frameId);
+    const handleVisibility = () => {
+      isVisible = !document.hidden;
+
+      if (isVisible) {
+        startAnimation();
+      } else {
+        stopAnimation();
+      }
+    };
+
+    const handleMotionPreference = () => {
+      stopAnimation();
+
+      if (prefersReducedMotion.matches) {
+        drawStatic();
       } else {
         startAnimation();
       }
     };
 
-    resizeCanvas();
+    let resizeTimeout;
 
-    if (!prefersReducedMotion) {
-      startAnimation();
-    }
+    const handleResize = () => {
+      clearTimeout(resizeTimeout);
 
-    window.addEventListener('resize', resizeCanvas);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
+      resizeTimeout = setTimeout(() => {
+        createStars();
+        stopAnimation();
+        startAnimation();
+      }, 150);
+    };
+
+    createStars();
+    startAnimation();
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('resize', handleResize);
+    prefersReducedMotion.addEventListener('change', handleMotionPreference);
 
     return () => {
-      cancelAnimationFrame(frameId);
-      window.removeEventListener('resize', resizeCanvas);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      stopAnimation();
+      clearTimeout(resizeTimeout);
+
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('resize', handleResize);
+      prefersReducedMotion.removeEventListener(
+        'change',
+        handleMotionPreference
+      );
     };
   }, []);
 
